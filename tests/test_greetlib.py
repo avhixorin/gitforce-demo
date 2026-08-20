@@ -1,25 +1,25 @@
-from greetlib import count_words, farewell, greet
+from greetlib import greet, title_case
 
 
-def test_greet_basic():
+def test_greet():
     assert greet("World") == "Hello, World!"
 
 
-def test_greet_excited():
-    assert greet("World", excited=True) == "HELLO, WORLD!"
+def test_title_case_normal_input():
+    assert title_case("hello world") == "Hello World"
 
 
-def test_farewell():
-    assert farewell("World") == "Goodbye, World."
+def test_title_case_mixed_case_input():
+    assert title_case("hELLO wORLD") == "Hello World"
 
 
-def test_count_words_normal():
-    assert count_words("hello world foo") == 3
+def test_title_case_multiple_whitespace():
+    assert title_case("  hello\t\nworld  ") == "Hello World"
 
 
-def test_count_words_empty():
-    assert count_words("") == 0
+def test_title_case_empty_input():
+    assert title_case("") == ""
 
 
-def test_count_words_extra_whitespace():
-    assert count_words("  hello    world  ") == 2
+def test_title_case_whitespace_only_input():
+    assert title_case(" \t\n ") == ""
